@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.AlertDialog
@@ -47,7 +48,8 @@ fun ListeCandidatsScreen(
     onOuvrirCandidat: (Long) -> Unit,
     onOuvrirComparaison: () -> Unit,
     onOuvrirBoussole: () -> Unit,
-    onOuvrirReglages: () -> Unit = {}
+    onOuvrirReglages: () -> Unit = {},
+    onOuvrirOdd: () -> Unit = {}
 ) {
     val candidats by viewModel.candidats.collectAsState()
     val message by viewModel.messages.collectAsState()
@@ -74,6 +76,10 @@ fun ListeCandidatsScreen(
                 OutlinedButton(onClick = onOuvrirBoussole) {
                     Icon(Icons.Filled.Explore, contentDescription = null)
                     Text("  Boussole")
+                }
+                OutlinedButton(onClick = onOuvrirOdd) {
+                    Icon(Icons.Filled.Public, contentDescription = null)
+                    Text("  Cap ODD")
                 }
                 IconButton(onClick = { viewModel.synchroniserVotes() }) {
                     Icon(Icons.Filled.Sync, contentDescription = "Synchroniser votes parlementaires")

@@ -8,12 +8,16 @@ import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import com.politique.comparateur.data.model.AlignementVote
 import com.politique.comparateur.data.model.Candidat
+import com.politique.comparateur.data.model.ContributionOdd
+import com.politique.comparateur.data.model.OddLink
 import com.politique.comparateur.data.model.PositionBoussole
 import com.politique.comparateur.data.model.Proposition
 import com.politique.comparateur.data.model.Theme
 import com.politique.comparateur.data.model.ThemeClassifier
 import com.politique.comparateur.data.model.PositionVote
 import com.politique.comparateur.data.model.VoteParlement
+import com.politique.comparateur.data.odd.OddGrille
+import com.politique.comparateur.data.odd.OddGrilleLoader
 import com.politique.comparateur.data.parlement.ParlementRepository
 import com.politique.comparateur.data.store.AppDao
 import com.politique.comparateur.data.store.AppDatabase
@@ -23,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -30,7 +35,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val dao: AppDao = Room.databaseBuilder(
         app, AppDatabase::class.java, "comparateur.db"
-    ).build().dao()
+    )
+        .fallbackToDestructiveMigration()
+        .build().dao()
 
     private val ocr = ProgrammeOcr(app)
     private val parlement = ParlementRepository(onLog = { log -> _messages.value = log })
@@ -74,7 +81,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun supprimerCandidat(id: Long) {
-        viewModelScope.launch { dao.deleteCandidat(id) }
+        viewModelScope.launch {
+            dao.deleteOddLinksCandidat(id)
+            dao.deleteCandidat(id)
+        }
     }
 
     /**
@@ -88,6 +98,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val result = ocr.reconnaitre(uri)
                 val propositions = ProgrammeOcr.versPropositions(candidatId, result.texte)
                 dao.deletePropositions(candidatId)
+                dao.deleteOddLinksCandidat(candidatId)
                 dao.insertPropositions(propositions)
                 _messages.value = "Programme importé : ${propositions.size} propositions reconnues"
             }.onFailure {
@@ -304,4 +315,81 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
     }
+
+    // ===== Cap ODD =====
+
+    val oddGrille: OddGrille by lazy { OddGrilleLoader.charger(getApplication()) }
+
+    fun oddLinksProposition(propositionId: Long): StateFlow<List<OddLink>> =
+        dao.observeOddLinksProposition(propositionId)
+            .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+    fun oddLinksCandidat(candidatId: Long): StateFlow<List<OddLink>> =
+        dao.observeOddLinksCandidat(candidatId)
+            .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+    val tousOddLinks: StateFlow<List<OddLink>> = dao.observeTousOddLinks()
+        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+    /**
+     * Rattache une proposition à une cible ODD avec sa contribution
+     * (favorable / neutre / opposée) et une justification obligatoire.
+     */
+    fun noterOdd(
+        propositionId: Long,
+        candidatId: Long,
+        propositionTitre: String,
+        odd: Int,
+        cible: String,
+        contribution: ContributionOdd,
+        justification: String,
+        sourceUrl: String? = null
+    ) {
+        val justificationTrim = justification.trim()
+        if (justificationTrim.isBlank()) {
+            _messages.value = "La justification est obligatoire (méthodologie Cap ODD)"
+            return
+        }
+        viewModelScope.launch {
+            dao.insertOddLink(
+                OddLink(
+                    propositionId = propositionId,
+                    candidatId = candidatId,
+                    propositionTitre = propositionTitre,
+                    odd = odd,
+                    cible = cible,
+                    contribution = contribution,
+                    justification = justificationTrim,
+                    sourceUrl = sourceUrl?.trim()?.ifBlank { null }
+                )
+            )
+            _messages.value = "Rattachement enregistré : ODD $odd, cible $cible ($contribution)"
+        }
+    }
+
+    fun supprimerOddLink(id: Long) {
+        viewModelScope.launch { dao.deleteOddLink(id) }
+    }
+
+    data class SyntheseOdd(
+        val odd: Int,
+        val favorable: Int,
+        val neutre: Int,
+        val opposee: Int
+    )
+
+    /** Synthèse par ODD pour un candidat : décompte favorable / neutre / opposée. */
+    fun syntheseOddCandidat(candidatId: Long): StateFlow<List<SyntheseOdd>> =
+        dao.observeOddLinksCandidat(candidatId)
+            .map { liens ->
+                (1..17).map { odd ->
+                    SyntheseOdd(
+                        odd = odd,
+                        favorable = liens.count { it.odd == odd && it.contribution == ContributionOdd.FAVORABLE },
+                        neutre = liens.count { it.odd == odd && it.contribution == ContributionOdd.NEUTRE },
+                        opposee = liens.count { it.odd == odd && it.contribution == ContributionOdd.OPPOSEE }
+                    )
+                }
+            }
+            .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 }

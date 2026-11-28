@@ -2,6 +2,7 @@ package com.politique.comparateur.data.store
 
 import androidx.room.TypeConverter
 import com.politique.comparateur.data.model.Chambre
+import com.politique.comparateur.data.model.ContributionOdd
 import com.politique.comparateur.data.model.PositionVote
 import com.politique.comparateur.data.model.Theme
 
@@ -27,4 +28,11 @@ class Converters {
 
     @TypeConverter
     fun chambreToString(c: Chambre?): String? = c?.name
+
+    @TypeConverter
+    fun contributionOddFromString(v: String?): ContributionOdd? =
+        v?.let { s -> ContributionOdd.entries.firstOrNull { it.name == s } }
+
+    @TypeConverter
+    fun contributionOddToString(c: ContributionOdd?): String? = c?.name
 }

@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.politique.comparateur.data.model.AlignementVote
 import com.politique.comparateur.data.model.Candidat
+import com.politique.comparateur.data.model.OddLink
 import com.politique.comparateur.data.model.PositionBoussole
 import com.politique.comparateur.data.model.Proposition
 import com.politique.comparateur.data.model.VoteParlement
@@ -76,4 +77,22 @@ interface AppDao {
 
     @Query("SELECT * FROM positions_boussole WHERE candidatId = :candidatId")
     suspend fun positionsBoussole(candidatId: Long): List<PositionBoussole>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertOddLink(l: OddLink): Long
+
+    @Query("SELECT * FROM odd_links WHERE propositionId = :id")
+    fun observeOddLinksProposition(id: Long): Flow<List<OddLink>>
+
+    @Query("SELECT * FROM odd_links WHERE candidatId = :id")
+    fun observeOddLinksCandidat(id: Long): Flow<List<OddLink>>
+
+    @Query("SELECT * FROM odd_links")
+    fun observeTousOddLinks(): Flow<List<OddLink>>
+
+    @Query("DELETE FROM odd_links WHERE id = :id")
+    suspend fun deleteOddLink(id: Long)
+
+    @Query("DELETE FROM odd_links WHERE candidatId = :id")
+    suspend fun deleteOddLinksCandidat(id: Long)
 }
