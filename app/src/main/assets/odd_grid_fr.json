@@ -1,0 +1,407 @@
+{
+  "version": "2026-11-28",
+  "description": "Grille Cap ODD : les 17 ODD et une sélection de cibles pertinentes à l'échelle de la France. Les codes et libellés des cibles reprennent le cadre ONU (169 cibles, Agenda 2030) ; les libellés sont des paraphrases courtes. Référentiel national : tableau de bord de 98 indicateurs (Cnis 2018, publié par l'Insee).",
+  "sources": [
+    {
+      "label": "ONU – Objectifs de développement durable",
+      "url": "https://unstats.un.org/sdgs/report/2026/"
+    },
+    {
+      "label": "Insee – Indicateurs pour le suivi national des ODD",
+      "url": "https://www.insee.fr/fr/statistiques/2654964"
+    },
+    {
+      "label": "CGDD/SDES – Indicateurs nationaux de développement durable",
+      "url": "https://www.statistiques.developpement-durable.gouv.fr/indicateurs-nationaux-de-developpement-durable"
+    }
+  ],
+  "odd": [
+    {
+      "id": 1,
+      "nom": "Éradication de la pauvreté",
+      "couleur": "#E5243B",
+      "cibles": [
+        {
+          "code": "1.2",
+          "libelle": "Réduire de moitié la proportion de personnes vivant dans la pauvreté sous toutes ses formes"
+        },
+        {
+          "code": "1.3",
+          "libelle": "Mettre en place des systèmes de protection sociale et de sécurité sociale pour tous"
+        },
+        {
+          "code": "1.b",
+          "libelle": "Créer des cadres politiques nationaux favorables à l'investissement en faveur des plus pauvres"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nom": "Faim zéro",
+      "couleur": "#DDA63A",
+      "cibles": [
+        {
+          "code": "2.1",
+          "libelle": "Éliminer la faim et assurer l'accès de tous à une alimentation saine et abordable"
+        },
+        {
+          "code": "2.2",
+          "libelle": "Éliminer toutes les formes de malnutrition"
+        },
+        {
+          "code": "2.4",
+          "libelle": "Garantir la viabilité des systèmes de production alimentaire et des pratiques agricoles résilientes"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nom": "Bonne santé et bien-être",
+      "couleur": "#4C9F38",
+      "cibles": [
+        {
+          "code": "3.3",
+          "libelle": "Lutter contre les maladies transmissibles"
+        },
+        {
+          "code": "3.4",
+          "libelle": "Réduire la mortalité prématurée due aux maladies non transmissibles et promouvoir la santé mentale"
+        },
+        {
+          "code": "3.8",
+          "libelle": "Couverture santé universelle et protection contre les risques financiers liés à la santé"
+        },
+        {
+          "code": "3.9",
+          "libelle": "Réduire les décès dus à la pollution de l'air, de l'eau et des sols"
+        },
+        {
+          "code": "3.c",
+          "libelle": "Renforcer le personnel de santé"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nom": "Éducation de qualité",
+      "couleur": "#C5192D",
+      "cibles": [
+        {
+          "code": "4.1",
+          "libelle": "Assurer à tous l'achèvement d'un enseignement primaire et secondaire gratuit, équitable et de qualité"
+        },
+        {
+          "code": "4.2",
+          "libelle": "Accès à l'éducation préscolaire et développement de la petite enfance"
+        },
+        {
+          "code": "4.4",
+          "libelle": "Augmenter le nombre de jeunes et d'adultes dotés de compétences pour l'emploi"
+        },
+        {
+          "code": "4.5",
+          "libelle": "Éliminer les disparités dans l'accès à l'éducation"
+        },
+        {
+          "code": "4.7",
+          "libelle": "Éducation à la citoyenneté mondiale et au développement durable"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nom": "Égalité entre les sexes",
+      "couleur": "#FF3A21",
+      "cibles": [
+        {
+          "code": "5.1",
+          "libelle": "Éliminer toute discrimination à l'égard des femmes et des filles"
+        },
+        {
+          "code": "5.4",
+          "libelle": "Reconnaître et valoriser le travail domestique non rémunéré"
+        },
+        {
+          "code": "5.5",
+          "libelle": "Garantir la participation entière des femmes et l'égalité des chances d'accès aux fonctions de direction"
+        },
+        {
+          "code": "5.c",
+          "libelle": "Adopter des politiques et dispositions législatives en faveur de l'égalité"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "nom": "Eau propre et assainissement",
+      "couleur": "#26BDE2",
+      "cibles": [
+        {
+          "code": "6.1",
+          "libelle": "Accès universel à l'eau potable à un coût abordable"
+        },
+        {
+          "code": "6.3",
+          "libelle": "Améliorer la qualité de l'eau et de l'assainissement, réduire la pollution"
+        },
+        {
+          "code": "6.4",
+          "libelle": "Rendre rationnelle l'utilisation de l'eau et lutter contre la pénurie"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "nom": "Énergie propre et d'un coût abordable",
+      "couleur": "#FCC30B",
+      "cibles": [
+        {
+          "code": "7.2",
+          "libelle": "Accroître nettement la part des énergies renouvelables"
+        },
+        {
+          "code": "7.3",
+          "libelle": "Doubler le rythme d'amélioration de l'efficacité énergétique"
+        },
+        {
+          "code": "7.a",
+          "libelle": "Faciliter l'accès aux technologies et aux investissements dans l'énergie propre"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "nom": "Travail décent et croissance économique",
+      "couleur": "#A21942",
+      "cibles": [
+        {
+          "code": "8.3",
+          "libelle": "Promouvoir des politiques favorables au développement des entreprises et à la création d'emplois décents"
+        },
+        {
+          "code": "8.5",
+          "libelle": "Plein emploi productif, travail décent pour tous et salaire égal pour un travail de valeur égale"
+        },
+        {
+          "code": "8.6",
+          "libelle": "Réduire la proportion de jeunes sans emploi ni formation"
+        },
+        {
+          "code": "8.8",
+          "libelle": "Protéger les droits des travailleurs et promouvoir des environnements de travail sûrs"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "nom": "Industrie, innovation et infrastructure",
+      "couleur": "#FD6925",
+      "cibles": [
+        {
+          "code": "9.1",
+          "libelle": "Mettre en place des infrastructures résilientes et de qualité"
+        },
+        {
+          "code": "9.2",
+          "libelle": "Promouvoir une industrialisation durable"
+        },
+        {
+          "code": "9.4",
+          "libelle": "Moderniser les infrastructures et les industries pour les rendre plus durables"
+        },
+        {
+          "code": "9.5",
+          "libelle": "Renforcer la recherche scientifique et les capacités industrielles"
+        },
+        {
+          "code": "9.c",
+          "libelle": "Élargir l'accès à l'internet et viser une connectivité universelle abordable"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "nom": "Inégalités réduites",
+      "couleur": "#DD1367",
+      "cibles": [
+        {
+          "code": "10.1",
+          "libelle": "Assurer une progression des revenus des 40 % les plus pauvres plus rapide que la moyenne nationale"
+        },
+        {
+          "code": "10.2",
+          "libelle": "Promouvoir l'inclusion sociale de tous, indépendamment de leur situation"
+        },
+        {
+          "code": "10.4",
+          "libelle": "Adopter des politiques de redistribution, notamment fiscales, favorisant l'égalité"
+        },
+        {
+          "code": "10.5",
+          "libelle": "Améliorer la régulation et la surveillance des marchés financiers"
+        },
+        {
+          "code": "10.7",
+          "libelle": "Faciliter la migration et la mobilité de manière ordonnée, sûre et régulière"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "nom": "Villes et communautés durables",
+      "couleur": "#FD9D24",
+      "cibles": [
+        {
+          "code": "11.1",
+          "libelle": "Accès de tous à un logement adéquat, sûr et abordable"
+        },
+        {
+          "code": "11.2",
+          "libelle": "Accès à des systèmes de transport sûrs, abordables et durables"
+        },
+        {
+          "code": "11.5",
+          "libelle": "Réduire les pertes humaines et économiques liées aux catastrophes"
+        },
+        {
+          "code": "11.6",
+          "libelle": "Réduire l'impact environnemental des villes, notamment la gestion des déchets"
+        },
+        {
+          "code": "11.7",
+          "libelle": "Accès universel à des espaces verts publics sûrs et inclusifs"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "nom": "Consommation et production responsables",
+      "couleur": "#BF8B2E",
+      "cibles": [
+        {
+          "code": "12.2",
+          "libelle": "Gestion durable et utilisation rationnelle des ressources naturelles"
+        },
+        {
+          "code": "12.3",
+          "libelle": "Réduire de moitié le gaspillage alimentaire"
+        },
+        {
+          "code": "12.5",
+          "libelle": "Réduire considérablement la production de déchets par la prévention, la réduction et le recyclage"
+        },
+        {
+          "code": "12.7",
+          "libelle": "Promouvoir des pratiques durables dans les marchés publics"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "nom": "Mesures relatives à la lutte contre le changement climatique",
+      "couleur": "#3F7E44",
+      "cibles": [
+        {
+          "code": "13.1",
+          "libelle": "Renforcer la résilience face aux aléas climatiques et aux catastrophes naturelles"
+        },
+        {
+          "code": "13.2",
+          "libelle": "Intégrer les mesures relatives au changement climatique dans les politiques nationales"
+        },
+        {
+          "code": "13.3",
+          "libelle": "Améliorer l'éducation et la sensibilisation au changement climatique"
+        },
+        {
+          "code": "13.b",
+          "libelle": "Soutenir les mécanismes de financement de la lutte contre le changement climatique"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "nom": "Vie aquatique",
+      "couleur": "#0A97D9",
+      "cibles": [
+        {
+          "code": "14.1",
+          "libelle": "Réduire la pollution marine, notamment par les plastiques"
+        },
+        {
+          "code": "14.4",
+          "libelle": "Restaurer les stocks de poissons à des niveaux durables"
+        },
+        {
+          "code": "14.5",
+          "libelle": "Conserver les écosystèmes marins et côtiers et développer les aires protégées"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "nom": "Vie terrestre",
+      "couleur": "#56C02B",
+      "cibles": [
+        {
+          "code": "15.1",
+          "libelle": "Conserver et restaurer les écosystèmes terrestres (forêts, terres arides, montagnes)"
+        },
+        {
+          "code": "15.2",
+          "libelle": "Gestion durable des forêts et lutte contre la déforestation"
+        },
+        {
+          "code": "15.5",
+          "libelle": "Lutter contre l'appauvrissement de la biodiversité et protéger les espèces menacées"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "nom": "Paix, justice et institutions efficaces",
+      "couleur": "#00689D",
+      "cibles": [
+        {
+          "code": "16.1",
+          "libelle": "Réduire toutes les formes de violence et les taux de mortalité qui y sont liés"
+        },
+        {
+          "code": "16.5",
+          "libelle": "Réduire la corruption et les flux financiers illicites"
+        },
+        {
+          "code": "16.6",
+          "libelle": "Institutions efficaces, responsables et transparentes à tous les niveaux"
+        },
+        {
+          "code": "16.7",
+          "libelle": "Prise de décision inclusive, participative et représentative"
+        },
+        {
+          "code": "16.10",
+          "libelle": "Garantir l'accès public à l'information et les libertés fondamentales"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "nom": "Partenariats pour la réalisation des objectifs",
+      "couleur": "#19486A",
+      "cibles": [
+        {
+          "code": "17.1",
+          "libelle": "Renforcer la mobilisation des ressources intérieures, notamment fiscales"
+        },
+        {
+          "code": "17.14",
+          "libelle": "Renforcer la cohérence des politiques de développement durable"
+        },
+        {
+          "code": "17.17",
+          "libelle": "Encourager des partenariats efficaces entre secteurs public et privé et société civile"
+        }
+      ]
+    }
+  ]
+}
